@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data
+*.pkl
+*.csv
+*.npy
+*.npz
+data/
+inference/
+
+# Models
+*.json
+*.h5
+*.pth
+
+# Environment
+venv/
+env/
+.pyenv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+*.swp
