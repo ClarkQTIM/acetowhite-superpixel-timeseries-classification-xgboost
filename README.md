@@ -45,29 +45,57 @@ This repository reproduces the methodology for analyzing colposcopy image time s
 
 ## Repository Structure
 ```
-cervical_time_series_xgboost_classification/
-├── scripts/
-│   ├── 00_extract_timeseries.py          # Raw images → time series data
-│   ├── 02_kfold_model_training.py        # K-fold CV & model training
-│   ├── 03_aggregate_kfold_results.py     # Average K-fold results
-│   ├── create_agreement_map.py           # Inference on new patients
-│   ├── run_biopsy_inference_four_class.sh            # Batch inference script
-│   └── run_known_annotations_inference_four_class.sh # Validation inference script
-├── data/
-│   ├── Biopsy_Analysis_Set/              # 20 biopsy-confirmed patients
-│   ├── DysisImageMaskRegistration/       # Registered images and masks
-│   └── dictionaries/                     # Processed time series data
-├── training/
-│   └── Four_Class_5Fold/                 # Model training outputs
-│       ├── validation_results0-4.csv     # Hyperparameter search results
-│       ├── averaged_results.csv          # Aggregated K-fold results
-│       └── Specific_Feature_Training/    # Final models
-│           ├── xgboost_model0-4.json     # 5 trained models
-│           └── 10_subtract_fold_0-4.pkl  # 5 cluster centroids
-├── inference/
-│   ├── Biopsy_Analysis/                  # Clinical inference results
-│   └── Known_Annotations/                # Validation inference results
-└── README.md
+acetowhite-superpixel-timeseries-classification/
+├── src/                                      # Python scripts
+│   ├── 00_extract_timeseries.py             # Time series extraction
+│   ├── 02_kfold_model_training.py           # K-fold CV & training
+│   ├── 03_aggregate_kfold_results.py        # Aggregate K-fold results
+│   ├── 04_create_agreement_map.py           # Inference script
+│   └── legacy/                               # Deprecated scripts (not used in paper)
+│       ├── 01_clustering_and_features.py    # Train/val/test workflow (unused)
+│       ├── create_agreement_map_registration.py
+│       ├── final_model_training.py
+│       ├── image_classification.py
+│       ├── timeseries_classification.py
+│       └── visualization.py
+├── bash_scripts/                            # Inference automation
+│   ├── run_biopsy_inference.sh              # Batch inference (20 patients)
+│   └── run_known_annotation_inference.sh    # Validation inference (4 patients)
+├── training/                                # Model training outputs
+│   └── Four_Class_5Fold/
+│       ├── Original_Training/               # Step 1: Hyperparameter search
+│       │   ├── validation_results0-4.csv    # All feature combinations tested
+│       │   ├── averaged_results.csv         # Averaged across folds
+│       │   └── feature_extraction_args.json
+│       └── Specific_Feature_Training/       # Step 3: Final models
+│           ├── xgboost_model0-4.json        # 5 trained models
+│           ├── 10_subtract_fold_0-4.pkl     # 5 cluster centroids
+│           ├── validation_results0-4.csv    # Best features only
+│           ├── patient_splits.csv           # Fold assignments
+│           └── feature_extraction_args.json
+├── Inference_paper/                         # Inference results (paper outputs)
+│   ├── Biopsy_Analysis/
+│   │   └── Four_Class/
+│   │       ├── 00030/                       # 20 patient folders
+│   │       │   ├── 00030_inference_map.png
+│   │       │   ├── 00030_inference_map_ker_size_6.png
+│   │       │   ├── 00030_inference_map_ker_size_12.png
+│   │       │   ├── 00030_blank_map*.png
+│   │       │   ├── 00030_feature_csv.csv
+│   │       │   └── 00030_args.json
+│   │       └── ...
+│   └── Known_Annotations/
+│       ├── 00133_img056.bmp                 # Figure 1 from paper
+│       └── Four_Class/
+│           ├── 00053/                       # 4 validation patient folders
+│           │   ├── 00053_inference_map*.png
+│           │   ├── 00053_annotation.png     # Ground truth
+│           │   ├── 00053_dice_result.png    # Comparison
+│           │   └── ...
+│           └── ...
+├── README.md
+├── requirements_full.txt
+└── .gitignore
 ```
 
 ---
@@ -422,6 +450,7 @@ scikit-image
 - The K-fold script (`02_kfold_model_training.py`) performs data preprocessing, clustering, feature extraction, AND model training all in one script
 - Inference uses pre-computed cluster centroids from training (no re-fitting)
 - Different folds can be used for inference to ensure validation patients were held out during training
+- The file `Inference_paper/Known_Annotations/00133_img056.bmp` is the example image used in Figure 1 of the published paper, showing the original cervical image at the 56-second timepoint.
 
 ---
 
@@ -437,10 +466,4 @@ Behavior of Cervical Regions. Journal of Lower Genital Tract Disease.
 
 ---
 
-## License
-
-[Your license here]
-
----
-
-**Last Updated:** December 2025
+**Last Updated:** May 2025

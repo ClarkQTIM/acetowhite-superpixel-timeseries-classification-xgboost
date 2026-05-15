@@ -1,0 +1,14 @@
+{
+    "timeseries_dict": "/sddata/projects/Dysis_Timeseries/Data/dictionaries/rerunning_splits/four_classes/grid_5_bb/grid_5_bb_four_class_voting_timeseries.pkl",
+    "voting_dict": "/sddata/projects/Dysis_Timeseries/Data/dictionaries/rerunning_splits/four_classes/grid_5_bb/grid_5_bb_four_class_voting_timeseries_vote_outcomes.pkl",
+    "seg_dict": "/sddata/projects/Dysis_Timeseries/Data/dictionaries/rerunning_splits/four_classes/grid_5_bb/grid_5_bb_four_class_voting_segmentations.pkl",
+    "norm_type": "subtract",
+    "qc_cutoff": "0.1",
+    "graph_output_dir": "/sddata/projects/Dysis_Timeseries/Timeseries_Modeling/Four_Class_5Fold",
+    "args_json_save_path": "/sddata/projects/Dysis_Timeseries/Timeseries_Modeling/Four_Class_5Fold/feature_extraction_args.json",
+    "val_results": "/sddata/projects/Dysis_Timeseries/Timeseries_Modeling/Four_Class_5Fold/validation_results",
+    "norm_name": "Grid_5_BB_Normalized_Subtract",
+    "ewma_name": "Grid_5_BB_EWMA_Subtract",
+    "qc_name": "Grid_5_BB_Quality_Controlled_Subtract",
+    "cluster_name": "Grid_5_BB_Two_Class_Clustering_Val_Results_"
+}

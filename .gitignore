@@ -5,19 +5,6 @@ __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
 
-# Data
-*.pkl
-*.csv
-*.npy
-*.npz
-data/
-inference/
-
-# Models
-*.json
-*.h5
-*.pth
-
 # Environment
 venv/
 env/
@@ -30,3 +17,26 @@ env/
 # OS
 .DS_Store
 *.swp
+
+# Raw data (too large for git)
+data/
+
+# Inference outputs (generated, not source)
+Inference_paper/
+
+# But keep example Figure 1 image
+!Inference_paper/Known_Annotations/00133_img056.bmp
+
+# Large binary files NOT needed for reproduction
+*.npy
+*.npz
+
+# Temporary or intermediate files
+directory_structure.txt
+requirements_full.txt
+
+# Keep these essential files (override wildcards above):
+# Models and centroids are essential
+!training/**/*.pkl
+!training/**/*.json
+!training/**/*.csv

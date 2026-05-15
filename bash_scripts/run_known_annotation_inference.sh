@@ -68,7 +68,7 @@ CLUSTER_DIR="${WORKSTATION_DIRECTORY}/training/Four_Class_5Fold/Specific_Feature
 MODEL_DIR="${WORKSTATION_DIRECTORY}/training/Four_Class_5Fold/Specific_Feature_Training/xgboost_model3.json"
 
 # Output directory for inference results
-SAVE_DIR="${WORKSTATION_DIRECTORY}/inference/Known_Annotations/Four_Class"
+SAVE_DIR="${WORKSTATION_DIRECTORY}/Inference_paper/Known_Annotations/Four_Class"
 
 # Bounding box CSV (set to None if not using)
 BB_CSV="None"
